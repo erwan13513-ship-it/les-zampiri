@@ -27,6 +27,17 @@ python3 -m http.server 8000
 - Chaque victime recharge la jauge de **Fureur** : à 60, libère une onde qui efface tout l'écran.
 - Les kills enchaînés en moins de 2 secondes alimentent le **combo**.
 
+## Version 3D (foules instanciées)
+
+`index3d.html` est le portage Three.js du même jeu, pensé pour les foules :
+
+- Rendu WebGL via **Three.js** (vendu dans le dépôt : `three.min.js`, aucune installation ni connexion requise).
+- Soldats et champions dessinés avec des **InstancedMesh** : des milliers d'ennemis en deux draw calls.
+- Caméra 3/4 qui suit le Zampiri, visee à la souris (raycast sur le sol), brouillard de profondeur.
+- Mêmes mécaniques que la 2D : arcs d'attaque, recul, combo, Fureur Zampiri, vagues progressives.
+
+Ouvrir `index3d.html` dans un navigateur (double-clic suffit). Nécessite un navigateur avec WebGL.
+
 ## État du prototype
 
 - [x] Déplacement, caméra, arène
