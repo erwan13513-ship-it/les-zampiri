@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les Zampiri 3D — Un contre mille</title>
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #0b0b12; font-family: sans-serif; }
+  canvas { display: block; cursor: crosshair; }
+  #hud { position: fixed; inset: 0; pointer-events: none; }
+  .bar-wrap { position: absolute; left: 20px; width: 320px; height: 26px; background: rgba(10,10,18,0.85); }
+  #hp-wrap { bottom: 46px; }
+  #ult-wrap { bottom: 84px; height: 30px; }
+  .bar { height: 100%; width: 100%; }
+  #hp { background: #ff5e5e; }
+  #ult { background: #5a5a78; }
+  #ult.ready { background: #ffd75e; }
+  .bar-label { position: absolute; left: 30px; color: #fff; font-weight: bold; font-size: 14px; line-height: 26px; }
+  #ult-label { line-height: 30px; }
+  #stats { position: absolute; top: 18px; right: 24px; text-align: right; color: #fff; }
+  #kills { font-size: 22px; font-weight: bold; }
+  #wave { font-size: 16px; font-weight: bold; margin-top: 4px; }
+  #combo { font-size: 26px; font-weight: bold; color: #7ef0c0; margin-top: 6px; visibility: hidden; }
+  #intro { position: absolute; top: 30%; width: 100%; text-align: center; color: #fff; }
+  #intro h1 { color: #ffd75e; font-size: 44px; margin: 0 0 12px; }
+  #intro p { font-size: 18px; margin: 6px 0; }
+  #gameover { position: absolute; inset: 0; background: rgba(5,5,10,0.72); display: none;
+              flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  #gameover h1 { color: #ff5e5e; font-size: 52px; margin: 0 0 24px; }
+  #gameover p { color: #fff; font-size: 24px; font-weight: bold; margin: 8px 0; }
+  #gameover .hint { color: #ffd75e; font-size: 18px; margin-top: 32px; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud">
+  <div id="hp-wrap" class="bar-wrap"><div id="hp" class="bar"></div><div id="hp-label" class="bar-label"></div></div>
+  <div id="ult-wrap" class="bar-wrap"><div id="ult" class="bar"></div><div id="ult-label" class="bar-label"></div></div>
+  <div id="stats">
+    <div id="kills"></div>
+    <div id="wave"></div>
+    <div id="combo"></div>
+  </div>
+  <div id="intro">
+    <h1>LES ZAMPIRI</h1>
+    <p>Un contre mille. Ecrase-les tous.</p>
+    <p>ZQSD / Flèches : se déplacer — Clic / Espace : faucher — E : Fureur Zampiri</p>
+  </div>
+  <div id="gameover">
+    <h1>LES ZAMPIRI SONT TOMBÉS</h1>
+    <p id="go-kills"></p>
+    <p id="go-combo"></p>
+    <p id="go-wave"></p>
+    <p class="hint">[R] pour se relever et recommencer</p>
+  </div>
+</div>
+<script src="three.min.js"></script>
+<script src="game3d.js"></script>
+</body>
+</html>
